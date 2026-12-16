@@ -12,8 +12,14 @@ A friendly, full-screen bird dashboard for an always-on iPad, running next to Bi
 
 ## Install (on the Pi)
 
-1. Copy this folder to the Pi, then in a terminal on the Pi: `cd birdpi-dashboard && bash install.sh`
-2. Open the address it prints on the iPad.
+1. On the BirdNET-Pi web page, open **Tools > Web Terminal** (or SSH into the Pi) and paste:
+
+   ```
+   cd ~ && curl -fsSL https://github.com/gabdrozen-eng/birdpi-wall/archive/refs/heads/main.tar.gz | tar xz && cd birdpi-wall-main && bash install.sh
+   ```
+
+   It asks for the Pi's password once (for `sudo`). Run the same line again later to update.
+2. Open the address it prints on the iPad, e.g. `http://birdpi.local:8090`.
 
 Remove it any time with `bash uninstall.sh`.
 
