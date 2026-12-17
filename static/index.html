@@ -64,10 +64,10 @@
   @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(255,204,51,.0), 0 6px 18px rgba(0,0,0,.35); }
                     50% { box-shadow: 0 0 34px 8px rgba(255,204,51,.55), 0 6px 18px rgba(0,0,0,.35); } }
 
-  .empty { text-align: center; color: var(--muted); font-size: 2rem; padding: 12vh 20px; }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 2rem; padding: 12vh 20px; }
   .empty .big { font-size: 6rem; }
 
-  footer { display: flex; gap: 28px; align-items: center; padding: 10px 28px 14px; color: var(--muted); font-size: 1.1rem; }
+  footer { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 10px 28px 14px; color: var(--muted); font-size: 1.1rem; }
   footer .key { display: inline-flex; align-items: center; gap: 8px; }
   footer .dot { width: 18px; height: 18px; border-radius: 5px; display: inline-block; }
   footer .updated { margin-left: auto; }
@@ -95,8 +95,8 @@
   </nav>
   <main id="main"><div class="grid" id="grid"></div></main>
   <footer>
-    <span class="key"><span class="dot" style="background:var(--new)"></span> NEW! First time ever heard</span>
-    <span class="key"><span class="dot" style="background:var(--rare)"></span> ★ Rare visitor</span>
+    <span class="key"><span class="dot" style="background:var(--new)"></span> <span><b>NEW!</b> <span id="newDef">first heard ever in the last 7 days</span></span></span>
+    <span class="key"><span class="dot" style="background:var(--rare)"></span> <span><b>★ Rare</b> <span id="rareDef">heard on only 3 days or fewer, ever</span></span></span>
     <span class="credit">Photos: Wikipedia contributors</span>
     <span class="updated" id="updated"></span>
   </footer>
@@ -166,6 +166,8 @@
       const data = await r.json();
       const key = JSON.stringify(data.species) + range;
       const n = data.species_count;
+      if (data.new_days) $("newDef").textContent = data.new_days === 1 ? "first heard ever today" : `first heard ever in the last ${data.new_days} days`;
+      if (data.rare_max_days) $("rareDef").textContent = data.rare_max_days === 1 ? "heard on only 1 day, ever" : `heard on only ${data.rare_max_days} days or fewer, ever`;
       $("summary").textContent = n === 0 ? "" :
         `${n} kind${n === 1 ? "" : "s"} of bird ${LABELS[range]}`;
       if (force || key !== lastData) {

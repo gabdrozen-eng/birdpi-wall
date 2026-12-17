@@ -49,7 +49,8 @@ WantedBy=multi-user.target
 UNIT
 
 sudo systemctl daemon-reload
-sudo systemctl enable --now birdpi-wall.service
+sudo systemctl enable birdpi-wall.service
+sudo systemctl restart birdpi-wall.service   # restart so updates take effect
 sleep 2
 if curl -fs "http://localhost:$PORT/api/species?range=all" >/dev/null; then
   echo
