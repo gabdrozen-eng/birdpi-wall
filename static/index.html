@@ -95,8 +95,8 @@
   </nav>
   <main id="main"><div class="grid" id="grid"></div></main>
   <footer>
-    <span class="key"><span class="dot" style="background:var(--new)"></span> <span><b>NEW!</b> <span id="newDef">First-time visitor in the past week</span></span></span>
-    <span class="key"><span class="dot" style="background:var(--rare)"></span> <span><b>★ Rare</b> <span id="rareDef">Heard on 3 or fewer days</span></span></span>
+    <span class="key"><span class="dot" style="background:var(--new)"></span> NEW! First time ever heard</span>
+    <span class="key"><span class="dot" style="background:var(--rare)"></span> ★ Rare visitor</span>
     <span class="credit">Photos: Wikipedia contributors</span>
     <span class="updated" id="updated"></span>
   </footer>
@@ -166,8 +166,6 @@
       const data = await r.json();
       const key = JSON.stringify(data.species) + range;
       const n = data.species_count;
-      if (data.new_days) $("newDef").textContent = data.new_days === 7 ? "First-time visitor in the past week" : data.new_days === 1 ? "First-time visitor today" : `First-time visitor in the past ${data.new_days} days`;
-      if (data.rare_max_days) $("rareDef").textContent = data.rare_max_days === 1 ? "Heard on only 1 day" : `Heard on ${data.rare_max_days} or fewer days`;
       $("summary").textContent = n === 0 ? "" :
         `${n} kind${n === 1 ? "" : "s"} of bird ${LABELS[range]}`;
       if (force || key !== lastData) {
