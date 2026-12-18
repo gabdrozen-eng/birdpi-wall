@@ -78,8 +78,11 @@
   .pname { font-size: 2.6rem; font-weight: 800; line-height: 1.05; padding-right: 50px; }
   .pinfo { color: var(--muted); font-size: 1.25rem; }
   .pctl { display: flex; align-items: center; gap: 20px; }
-  .pbtn { width: 96px; height: 96px; border-radius: 50%; border: 0; background: var(--accent); color: #0b130d; font-size: 2.6rem; cursor: pointer; flex: none; display: grid; place-items: center; }
-  .pbtn svg { width: 44px; height: 44px; fill: currentColor; }
+  .pbtn { position: relative; width: 96px; height: 96px; padding: 0; margin: 0; border-radius: 50%; border: 0; -webkit-appearance: none; appearance: none;
+    background: var(--accent); color: #0b130d; cursor: pointer; flex: none; }
+  /* Absolute centering: iPad Safari ignores grid/flex centering inside buttons and adds its own padding. */
+  .pbtn svg { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; fill: currentColor; display: block; }
+  .pbtn svg.play { margin-left: -19px; } /* nudge the triangle so it looks centered */
   .pstatus { font-size: 1.4rem; font-weight: 700; }
   .spec { position: relative; border-radius: 12px; overflow: hidden; background: #000; }
   .spec img { width: 100%; display: block; }
@@ -242,7 +245,7 @@
   }
 
   // ---- Tap a bird to hear its best recording
-  const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
+  const PLAY = '<svg class="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>';
   const PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
   const audio = $("audio");
   let current = {}, closeTimer = null;
