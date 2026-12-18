@@ -41,6 +41,9 @@ IMAGE_ERROR_RETRY_SECONDS = 3600  # if the internet or the photo site failed, tr
 
 USER_AGENT = "BirdPiWall/1.0 (home kiosk dashboard; https://github.com/Nachtzuster/BirdNET-Pi)"
 
+AUDIO_TYPES = {".mp3": "audio/mpeg", ".wav": "audio/wav", ".flac": "audio/flac", ".ogg": "audio/ogg",
+               ".m4a": "audio/mp4", ".png": "image/png"}
+
 IMG_DIR = CACHE_DIR / "images"
 IMG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -295,6 +298,43 @@ def get_image(sci):
         return None
 
 
+# ---------------------------------------------------------------- recordings
+
+def recordings_dir():
+    """Where BirdNET-Pi keeps its extracted clips: <EXTRACTED>/By_Date/<date>/<Common_Name>/<file>."""
+    extracted = os.environ.get("BIRDPI_EXTRACTED") or read_birdnet_conf().get("EXTRACTED") or str(HOME / "BirdSongs/Extracted")
+    extracted = extracted.replace("$HOME", str(HOME)).replace("${HOME}", str(HOME))
+    return Path(extracted) / "By_Date"
+
+
+def best_clip(sci):
+    """The highest-confidence recording of a species that is still on disk.
+    (BirdNET-Pi deletes old clips when the disk fills, so we check that the file exists.)"""
+    base = recordings_dir()
+    con = db_connect()
+    try:
+        rows = con.execute(
+            "SELECT Date, Time, Com_Name, File_Name, Confidence FROM detections "
+            "WHERE Sci_Name = ? AND Confidence >= ? ORDER BY Confidence DESC, Date DESC, Time DESC LIMIT 200",
+            (sci, MIN_CONFIDENCE),
+        ).fetchall()
+    finally:
+        con.close()
+    for r in rows:
+        folder = r["Com_Name"].replace("'", "").replace(" ", "_")
+        rel = "{}/{}/{}".format(r["Date"], folder, r["File_Name"])
+        if (base / rel).is_file():
+            spectro = (base / (rel + ".png")).is_file()
+            return {
+                "audio": "/audio/" + urllib.parse.quote(rel),
+                "spectrogram": "/audio/" + urllib.parse.quote(rel + ".png") if spectro else None,
+                "confidence": round(float(r["Confidence"]) * 100),
+                "date": r["Date"],
+                "time": r["Time"],
+            }
+    return {}
+
+
 def image_meta(sci):
     try:
         return json.loads((IMG_DIR / (slug(sci) + ".json")).read_text())
@@ -322,6 +362,8 @@ def prefetch_images():
 # ---------------------------------------------------------------- http
 
 class Handler(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"  # keep-alive and proper byte ranges for audio on iPad Safari
+
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(STATIC_DIR), **kw)
 
@@ -337,6 +379,55 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def send_recording(self, rel):
+        """Serve a clip from BirdNET-Pi's recordings folder, with byte ranges (iPad Safari needs them)."""
+        base = recordings_dir().resolve()
+        try:
+            f = (base / rel).resolve()
+            f.relative_to(base)  # refuse anything outside the recordings folder
+        except (ValueError, OSError):
+            f = None
+        ctype = AUDIO_TYPES.get(f.suffix.lower()) if f else None
+        if not f or not ctype or not f.is_file():
+            self.send_response(HTTPStatus.NOT_FOUND)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        size = f.stat().st_size
+        start, end = 0, size - 1
+        m = re.match(r"bytes=(\d*)-(\d*)$", self.headers.get("Range", ""))
+        if m and (m.group(1) or m.group(2)):
+            if m.group(1):
+                start = int(m.group(1))
+                if m.group(2):
+                    end = min(int(m.group(2)), size - 1)
+            else:  # suffix range: last N bytes
+                start = max(0, size - int(m.group(2)))
+            if start > end:
+                self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
+                self.send_header("Content-Range", "bytes */{}".format(size))
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            self.send_response(HTTPStatus.PARTIAL_CONTENT)
+            self.send_header("Content-Range", "bytes {}-{}/{}".format(start, end, size))
+        else:
+            self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.send_header("Cache-Control", "public, max-age=86400")
+        self.end_headers()
+        with open(f, "rb") as fh:
+            fh.seek(start)
+            remaining = end - start + 1
+            while remaining > 0:
+                chunk = fh.read(min(65536, remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
@@ -347,6 +438,19 @@ class Handler(SimpleHTTPRequestHandler):
                 if rng not in RANGES:
                     rng = "today"
                 return self.send_json(species_summary(rng))
+            if path == "/api/clip":
+                return self.send_json(best_clip(qs.get("sci", [""])[0]))
+            if path == "/api/clip-audio":
+                # Redirect straight to the best clip, so the page can start playback during the tap itself.
+                clip = best_clip(qs.get("sci", [""])[0])
+                self.send_response(302 if clip else 404)
+                if clip:
+                    self.send_header("Location", clip["audio"])
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if path.startswith("/audio/"):
+                return self.send_recording(urllib.parse.unquote(path[len("/audio/"):]))
             if path == "/api/credits":
                 sci = qs.get("sci", [""])[0]
                 return self.send_json(image_meta(sci))
