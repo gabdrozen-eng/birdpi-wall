@@ -55,8 +55,9 @@
   .badge { position: absolute; top: 12px; left: 12px; padding: 6px 14px; border-radius: 999px;
     font-weight: 900; font-size: 1.15rem; letter-spacing: .03em; box-shadow: 0 3px 10px rgba(0,0,0,.5); }
   .rare .badge { background: var(--rare); color: #06202f; }
-  .tile .badge.wing { left: auto; right: 12px; background: var(--wing); color: #fff; font-size: 1rem; padding: 5px 12px; }
-  .tile.new .badge.wing { left: auto; background: var(--wing); color: #fff; right: 18px; top: 18px; font-size: 1.3rem; padding: 8px 16px; }
+  .tile .badge.wing { left: auto; right: 12px; background: var(--wing); color: #fff; font-size: 1.1rem; width: 36px; height: 36px; padding: 0; display: grid; place-items: center; }
+  .tile.new .badge.wing { left: auto; background: var(--wing); color: #fff; right: 18px; top: 18px; font-size: 1.5rem; width: 50px; height: 50px; padding: 0; }
+  footer .w { width: 24px; height: 24px; border-radius: 50%; background: var(--wing); color: #fff; font-weight: 900; font-size: .85rem; display: inline-grid; place-items: center; }
   .rare { outline: 5px solid var(--rare); outline-offset: -5px; }
 
   .new { grid-column: span 2; grid-row: span 2; outline: 8px solid var(--new); outline-offset: -8px;
@@ -100,7 +101,7 @@
   <footer>
     <span class="key"><span class="dot" style="background:var(--new)"></span> NEW! First time ever heard</span>
     <span class="key"><span class="dot" style="background:var(--rare)"></span> ★ Rare visitor</span>
-    <span class="key"><span class="dot" style="background:var(--wing)"></span> In Wingspan</span>
+    <span class="key"><span class="w">W</span> In Wingspan</span>
     <span class="credit">Photos: Wikipedia contributors</span>
     <span class="updated" id="updated"></span>
   </footer>
@@ -152,7 +153,7 @@
   function tile(s) {
     const cls = s.new ? "tile new" : s.rare ? "tile rare" : "tile";
     const badge = (s.new ? '<div class="badge">NEW!</div>' : s.rare ? '<div class="badge">★ Rare</div>' : "")
-      + (s.wingspan ? '<div class="badge wing">Wingspan</div>' : "");
+      + (s.wingspan ? '<div class="badge wing" title="In Wingspan">W</div>' : "");
     const times = s.count === 1 ? "once" : s.count + " times";
     const meta = s.new
       ? `First time ever: ${esc(firstDay(s.first_seen))} · heard ${times}`
