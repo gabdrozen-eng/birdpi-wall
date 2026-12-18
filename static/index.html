@@ -167,7 +167,7 @@
       const key = JSON.stringify(data.species) + range;
       const n = data.species_count;
       $("summary").textContent = n === 0 ? "" :
-        `${n} kind${n === 1 ? "" : "s"} of bird ${LABELS[range]}`;
+        (n === 1 ? "1 kind of bird " : `${n} kinds of birds `) + LABELS[range];
       if (force || key !== lastData) {
         lastData = key;
         $("grid").innerHTML = n ? data.species.map(tile).join("") :
