@@ -9,6 +9,11 @@ SRC="$(cd "$(dirname "$0")" && pwd)"
 DEST="$HOME/birdpi-wall"
 DB="${BIRDPI_DB:-$HOME/BirdNET-Pi/scripts/birds.db}"
 
+if [ "$(uname)" = "Darwin" ]; then
+  echo "This looks like your Mac, not the Pi. First connect to the Pi with:  ssh birdpi@birdpi.local" >&2
+  echo "then run the install line again in that window." >&2
+  exit 1
+fi
 if [ "$(id -u)" -eq 0 ]; then
   echo "Please run this as your normal user (the one that runs BirdNET-Pi), not with sudo." >&2
   exit 1
