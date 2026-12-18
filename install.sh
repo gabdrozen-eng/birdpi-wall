@@ -22,7 +22,7 @@ command -v python3 >/dev/null || { echo "python3 is missing (it ships with BirdN
 
 echo "Copying files to $DEST"
 mkdir -p "$DEST/static" "$DEST/cache"
-cp "$SRC/server.py" "$DEST/"
+cp "$SRC/server.py" "$SRC/wingspan_core.txt" "$DEST/"
 cp -r "$SRC/static/." "$DEST/static/"
 
 echo "Creating the birdpi-wall service (needs your password for sudo)"

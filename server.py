@@ -47,6 +47,27 @@ IMG_DIR.mkdir(parents=True, exist_ok=True)
 RANGES = {"today": 0, "week": 6, "month": 29, "all": None}
 
 
+def _norm(name):
+    return re.sub(r"[^a-z]", "", (name or "").lower())
+
+
+def load_wingspan():
+    """Scientific and common names of the 170 birds in the Wingspan base game."""
+    names = set()
+    try:
+        for line in (HERE / "wingspan_core.txt").read_text().splitlines():
+            if line.strip() and not line.startswith("#"):
+                for part in line.split("|"):
+                    names.add(_norm(part))
+    except OSError:
+        pass
+    names.discard("")
+    return names
+
+
+WINGSPAN = load_wingspan()
+
+
 # ---------------------------------------------------------------- helpers
 
 def read_birdnet_conf():
@@ -132,6 +153,8 @@ def species_summary(range_key):
             "new": is_new,
             # A brand-new bird is shown as NEW rather than also as rare.
             "rare": (not is_new) and days_heard <= RARE_MAX_DAYS,
+            # Match on either name, since bird names are sometimes reclassified.
+            "wingspan": _norm(r["Sci_Name"]) in WINGSPAN or _norm(r["Com_Name"]) in WINGSPAN,
             "image": "/img/" + urllib.parse.quote(r["Sci_Name"]),
         })
     # New birds first, then rare, then the most recently heard.

@@ -20,6 +20,7 @@
     --accent: #8fd18a;
     --new: #ffcc33;
     --rare: #7cc7ff;
+    --wing: #2f9e5a;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
@@ -54,6 +55,8 @@
   .badge { position: absolute; top: 12px; left: 12px; padding: 6px 14px; border-radius: 999px;
     font-weight: 900; font-size: 1.15rem; letter-spacing: .03em; box-shadow: 0 3px 10px rgba(0,0,0,.5); }
   .rare .badge { background: var(--rare); color: #06202f; }
+  .tile .badge.wing { left: auto; right: 12px; background: var(--wing); color: #fff; font-size: 1rem; padding: 5px 12px; }
+  .tile.new .badge.wing { left: auto; background: var(--wing); color: #fff; right: 18px; top: 18px; font-size: 1.3rem; padding: 8px 16px; }
   .rare { outline: 5px solid var(--rare); outline-offset: -5px; }
 
   .new { grid-column: span 2; grid-row: span 2; outline: 8px solid var(--new); outline-offset: -8px;
@@ -97,6 +100,7 @@
   <footer>
     <span class="key"><span class="dot" style="background:var(--new)"></span> NEW! First time ever heard</span>
     <span class="key"><span class="dot" style="background:var(--rare)"></span> ★ Rare visitor</span>
+    <span class="key"><span class="dot" style="background:var(--wing)"></span> In Wingspan</span>
     <span class="credit">Photos: Wikipedia contributors</span>
     <span class="updated" id="updated"></span>
   </footer>
@@ -147,7 +151,8 @@
 
   function tile(s) {
     const cls = s.new ? "tile new" : s.rare ? "tile rare" : "tile";
-    const badge = s.new ? '<div class="badge">NEW!</div>' : s.rare ? '<div class="badge">★ Rare</div>' : "";
+    const badge = (s.new ? '<div class="badge">NEW!</div>' : s.rare ? '<div class="badge">★ Rare</div>' : "")
+      + (s.wingspan ? '<div class="badge wing">Wingspan</div>' : "");
     const times = s.count === 1 ? "once" : s.count + " times";
     const meta = s.new
       ? `First time ever: ${esc(firstDay(s.first_seen))} · heard ${times}`
