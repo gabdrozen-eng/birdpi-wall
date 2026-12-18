@@ -89,7 +89,11 @@
   .spec .head { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--new); left: 0; box-shadow: 0 0 8px var(--new); }
   .bar { height: 12px; border-radius: 6px; background: #2b372f; overflow: hidden; }
   .bar div { height: 100%; width: 0; background: var(--accent); }
-  .pclose { position: absolute; top: 16px; right: 16px; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: var(--text); font-size: 1.8rem; cursor: pointer; }
+  .pclose { position: absolute; top: 16px; right: 16px; width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: var(--text); cursor: pointer; }
+  .pclose svg { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; display: block; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+  /* Safari gives buttons its own look and padding; reset it everywhere. */
+  button { -webkit-appearance: none; appearance: none; font-family: inherit; margin: 0; }
+  .badge, footer .w { line-height: 1; }
   @media (max-width: 820px) { .pcard { flex-direction: column; } .pcard > img { width: 100%; height: 35vh; } .pname { font-size: 2rem; } }
   .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 2rem; padding: 12vh 20px; }
   .empty .big { font-size: 6rem; }
@@ -142,7 +146,7 @@
         <div class="spec" id="spec"><img id="pspec" alt=""><div class="head" id="phead"></div></div>
         <div class="bar" id="pbar"><div id="pprog"></div></div>
       </div>
-      <button class="pclose" id="pclose" aria-label="Close">✕</button>
+      <button class="pclose" id="pclose" aria-label="Close"><svg viewBox="0 0 22 22"><path d="M3 3l16 16M19 3L3 19"/></svg></button>
     </div>
   </div>
   <audio id="audio" preload="none" playsinline></audio>
