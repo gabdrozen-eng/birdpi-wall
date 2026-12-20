@@ -19,7 +19,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -36,6 +36,7 @@ HOST = os.environ.get("BIRDPI_HOST", "0.0.0.0")
 NEW_DAYS = int(os.environ.get("BIRDPI_NEW_DAYS", "7"))          # how long a first-ever bird stays "NEW"
 RARE_MAX_DAYS = int(os.environ.get("BIRDPI_RARE_MAX_DAYS", "3"))  # heard on this many days or fewer = rare
 MIN_CONFIDENCE = float(os.environ.get("BIRDPI_MIN_CONFIDENCE", "0"))  # extra filter on top of BirdNET-Pi's own
+QUIET_MINUTES = float(os.environ.get("BIRDPI_QUIET_MINUTES", "15"))  # "just heard" banner only after this long without that bird
 IMAGE_RETRY_SECONDS = 24 * 3600  # if no photo exists for a species, try again after a day
 IMAGE_ERROR_RETRY_SECONDS = 3600  # if the internet or the photo site failed, try again after an hour
 
@@ -225,6 +226,68 @@ def wingspan_collection():
         "collected": sum(b["collected"] for b in out),
         "birds": out,
     }
+
+
+def recent_detections(since):
+    """Detections after `since` ("YYYY-MM-DD HH:MM:SS"), oldest first, for the "just heard" banner.
+
+    Each one is marked `arrival` when that species had not been heard for QUIET_MINUTES before it,
+    so a bird calling from a tree all afternoon gives one banner when it arrives, not hundreds.
+    With no `since`, only returns the newest detection's time, so the page knows where to start.
+    """
+    con = db_connect()
+    try:
+        last = con.execute(
+            "SELECT MAX(Date || ' ' || Time) FROM detections WHERE Confidence >= ?", (MIN_CONFIDENCE,)
+        ).fetchone()[0]
+        if not since or not last:
+            return {"cursor": last, "quiet_minutes": QUIET_MINUTES, "detections": []}
+        try:
+            start = datetime.strptime(since, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            return {"cursor": last, "quiet_minutes": QUIET_MINUTES, "detections": []}
+        # Look back far enough to know whether each new detection's bird was already around.
+        lookback = (start - timedelta(minutes=QUIET_MINUTES)).strftime("%Y-%m-%d %H:%M:%S")
+        rows = con.execute(
+            "SELECT Date, Time, Sci_Name, Com_Name, Confidence FROM detections "
+            "WHERE Date >= ? AND Confidence >= ? AND (Date || ' ' || Time) > ? "
+            "ORDER BY Date, Time",
+            (lookback[:10], MIN_CONFIDENCE, lookback),
+        ).fetchall()
+        new_species = [r["Sci_Name"] for r in rows if r["Date"] + " " + r["Time"] > since]
+        first = {}
+        if new_species:
+            uniq = sorted(set(new_species))
+            q = "SELECT Sci_Name, MIN(Date) FROM detections WHERE Confidence >= ? AND Sci_Name IN ({}) GROUP BY Sci_Name"
+            first = dict(con.execute(q.format(",".join("?" * len(uniq))), [MIN_CONFIDENCE] + uniq).fetchall())
+    finally:
+        con.close()
+
+    new_cutoff = (date.today() - timedelta(days=NEW_DAYS - 1)).isoformat()
+    quiet = timedelta(minutes=QUIET_MINUTES)
+    prev = {}  # species -> time it was last heard
+    out = []
+    for r in rows:
+        stamp = r["Date"] + " " + r["Time"]
+        try:
+            t = datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            continue
+        before = prev.get(r["Sci_Name"])
+        prev[r["Sci_Name"]] = t
+        if stamp <= since:
+            continue
+        out.append({
+            "sci": r["Sci_Name"],
+            "name": r["Com_Name"],
+            "when": stamp,
+            "confidence": round(float(r["Confidence"]) * 100),
+            "arrival": before is None or t - before >= quiet,
+            "new": bool(first.get(r["Sci_Name"]) and first[r["Sci_Name"]] >= new_cutoff),
+            "wingspan": _norm(r["Sci_Name"]) in WINGSPAN or _norm(r["Com_Name"]) in WINGSPAN,
+            "image": "/img/" + urllib.parse.quote(r["Sci_Name"]),
+        })
+    return {"cursor": max(last, since), "quiet_minutes": QUIET_MINUTES, "detections": out[-100:]}
 
 
 # ---------------------------------------------------------------- images
@@ -496,6 +559,8 @@ class Handler(SimpleHTTPRequestHandler):
                 if rng not in RANGES:
                     rng = "today"
                 return self.send_json(species_summary(rng))
+            if path == "/api/recent":
+                return self.send_json(recent_detections(qs.get("since", [""])[0]))
             if path == "/api/wingspan":
                 return self.send_json(wingspan_collection())
             if path == "/api/clip":
