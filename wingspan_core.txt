@@ -1,173 +1,173 @@
 # Birds in the base game of Wingspan (170 cards, no expansions or promos).
 # Source: card data from https://github.com/navarog/wingsearch (src/assets/data/master.json).
-# Format: Scientific name | Common name
-Accipiter cooperii | Cooper's Hawk
-Actitis macularius | Spotted Sandpiper
-Aechmophorus clarkii | Clark's Grebe
-Agelaius phoeniceus | Red-Winged Blackbird
-Aix sponsa | Wood Duck
-Ammodramus bairdii | Baird's Sparrow
-Ammodramus savannarum | Grasshopper Sparrow
-Anas platyrhynchos | Mallard
-Anhinga anhinga | Anhinga
-Anthus spragueii | Sprague's Pipit
-Antigone canadensis | Sandhill Crane
-Aquila chrysaetos | Golden Eagle
-Archilochus colubris | Ruby-Throated Hummingbird
-Ardea alba | Great Egret
-Ardea herodias | Great Blue Heron
-Athene cunicularia | Burrowing Owl
-Baeolophus bicolor | Tufted Titmouse
-Baeolophus ridgwayi | Juniper Titmouse
-Bombycilla cedrorum | Cedar Waxwing
-Botaurus lentiginosus | American Bittern
-Branta canadensis | Canada Goose
-Bubo virginianus | Great Horned Owl
-Bucephala islandica | Barrow's Goldeneye
-Buteo jamaicensis | Red-Tailed Hawk
-Buteo lineatus | Red-Shouldered Hawk
-Buteo regalis | Ferruginous Hawk
-Buteo swainsoni | Swainson's Hawk
-Butorides virescens | Green Heron
-Calcarius ornatus | Chestnut-Collared Longspur
-Callipepla californica | California Quail
-Calypte anna | Anna's Hummingbird
-Cardinalis cardinalis | Northern Cardinal
-Cathartes aura | Turkey Vulture
-Catharus guttatus | Hermit Thrush
-Chaetura pelagica | Chimney Swift
-Charadrius vociferus | Killdeer
-Chlidonias niger | Black Tern
-Chordeiles minor | Common Nighthawk
-Circus hudsonius | Northern Harrier
-Coccyzus americanus | Yellow-Billed Cuckoo
-Colaptes auratus | Northern Flicker
-Colinus virginianus | Northern Bobwhite
-Columbina inca | Inca Dove
-Coragyps atratus | Black Vulture
-Corvus brachyrhynchos | American Crow
-Corvus corax | Common Raven
-Corvus cryptoleucus | Chihuahuan Raven
-Corvus ossifragus | Fish Crow
-Cyanocitta cristata | Blue Jay
-Cyanocitta stelleri | Steller's Jay
-Cygnus buccinator | Trumpeter Swan
-Dendrocygna autumnalis | Black-Bellied Whistling-Duck
-Dolichonyx oryzivorus | Bobolink
-Dryocopus pileatus | Pileated Woodpecker
-Dumetella carolinensis | Gray Catbird
-Egretta thula | Snowy Egret
-Eremophila alpestris | Horned Lark
-Euphagus cyanocephalus | Brewer's Blackbird
-Falco peregrinus | Peregrine Falcon
-Falco sparverius | American Kestrel
-Fratercula arctica | Atlantic Puffin
-Fulica americana | American Coot
-Gallinago delicata | Wilson's Snipe
-Gavia immer | Common Loon
-Geococcyx californianus | Greater Roadrunner
-Geothlypis trichas | Common Yellowthroat
-Grus americana | Whooping Crane
-Gymnogyps californianus | California Condor
-Haematopus palliatus | American Oystercatcher
-Haemorhous cassinii | Cassin's Finch
-Haemorhous mexicanus | House Finch
-Haliaeetus leucocephalus | Bald Eagle
-Himantopus mexicanus | Black-Necked Stilt
-Hirundo rustica | Barn Swallow
-Icteria virens | Yellow-Breasted Chat
-Icterus galbula | Baltimore Oriole
-Ictinia mississippiensis | Mississippi Kite
-Junco hyemalis | Dark-Eyed Junco
-Lanius ludovicianus | Loggerhead Shrike
-Larus delawarensis | Ring-Billed Gull
-Leucophaeus pipixcan | Franklin's Gull
-Lophodytes cucullatus | Hooded Merganser
-Loxia curvirostra | Red Crossbill
-Megaceryle alcyon | Belted Kingfisher
-Megascops asio | Eastern Screech-Owl
-Melanerpes carolinus | Red-Bellied Woodpecker
-Melanerpes erythrocephalus | Red-Headed Woodpecker
-Melanerpes formicivorus | Acorn Woodpecker
-Meleagris gallopavo | Wild Turkey
-Melospiza lincolnii | Lincoln's Sparrow
-Melospiza melodia | Song Sparrow
-Mergus merganser | Common Merganser
-Mimus polyglottos | Northern Mockingbird
-Molothrus aeneus | Bronzed Cowbird
-Molothrus ater | Brown-Headed Cowbird
-Mycteria americana | Wood Stork
-Myiarchus cinerascens | Ash-Throated Flycatcher
-Myiarchus crinitus | Great Crested Flycatcher
-Nucifraga columbiana | Clark's Nutcracker
-Nycticorax nycticorax | Black-Crowned Night-Heron
-Oxyura jamaicensis | Ruddy Duck
-Pandion haliaetus | Osprey
-Passerculus sandwichensis | Savannah Sparrow
-Passerina amoena | Lazuli Bunting
-Passerina caerulea | Blue Grosbeak
-Passerina ciris | Painted Bunting
-Passerina cyanea | Indigo Bunting
-Pelecanus erythrorhynchos | American White Pelican
-Pelecanus occidentalis | Brown Pelican
-Peucaea cassinii | Cassin's Sparrow
-Phalacrocorax auritus | Double-Crested Cormorant
-Pheucticus ludovicianus | Rose-Breasted Grosbeak
-Pica hudsonia | Black-Billed Magpie
-Picoides borealis | Red-Cockaded Woodpecker
-Picoides pubescens | Downy Woodpecker
-Pipilo maculatus | Spotted Towhee
-Piranga ludoviciana | Western Tanager
-Platalea ajaja | Roseate Spoonbill
-Plegadis chihi | White-Faced Ibis
-Podilymbus podiceps | Pied-Billed Grebe
-Poecile carolinensis | Carolina Chickadee
-Poecile gambeli | Mountain Chickadee
-Polioptila caerulea | Blue-Gray Gnatcatcher
-Porphyrio martinicus | Purple Gallinule
-Progne subis | Purple Martin
-Protonotaria citrea | Prothonotary Warbler
-Psaltriparus minimus | Bushtit
-Quiscalus quiscula | Common Grackle
-Rallus elegans | King Rail
-Recurvirostra americana | American Avocet
-Regulus calendula | Ruby-Crowned Kinglet
-Rynchops niger | Black Skimmer
-Sayornis phoebe | Eastern Phoebe
-Sayornis saya | Say's Phoebe
-Scolopax minor | American Woodcock
-Setophaga cerulea | Cerulean Warbler
-Setophaga citrina | Hooded Warbler
-Setophaga coronata | Yellow-Rumped Warbler
-Sialia currucoides | Mountain Bluebird
-Sialia sialis | Eastern Bluebird
-Sitta canadensis | Red-Breasted Nuthatch
-Sitta carolinensis | White-Breasted Nuthatch
-Sitta pygmaea | Pygmy Nuthatch
-Spatula clypeata | Northern Shoveler
-Sphyrapicus varius | Yellow-Bellied Sapsucker
-Spinus pinus | Pine Siskin
-Spinus tristis | American Goldfinch
-Spiza americana | Dickcissel
-Spizella passerina | Chipping Sparrow
-Sterna forsteri | Forster's Tern
-Strix occidentalis | Spotted Owl
-Strix varia | Barred Owl
-Sturnella neglecta | Western Meadowlark
-Tachycineta bicolor | Tree Swallow
-Tachycineta thalassina | Violet-Green Swallow
-Thryomanes bewickii | Bewick's Wren
-Thryothorus ludovicianus | Carolina Wren
-Tringa semipalmata | Willet
-Troglodytes aedon | House Wren
-Turdus migratorius | American Robin
-Tympanuchus cupido | Greater Prairie-Chicken
-Tyrannus forficatus | Scissor-Tailed Flycatcher
-Tyrannus tyrannus | Eastern Kingbird
-Tyto alba | Barn Owl
-Vermivora cyanoptera | Blue-Winged Warbler
-Vireo bellii | Bell's Vireo
-Vireo olivaceus | Red-Eyed Vireo
-Xanthocephalus xanthocephalus | Yellow-Headed Blackbird
-Zenaida macroura | Mourning Dove
-Zonotrichia leucophrys | White-Crowned Sparrow
+# Format: Scientific name | Common name | Habitats | Wingspan (cm)
+Accipiter cooperii | Cooper's Hawk | Forest | 79
+Actitis macularius | Spotted Sandpiper | Wetland | 38
+Aechmophorus clarkii | Clark's Grebe | Wetland | 61
+Agelaius phoeniceus | Red-Winged Blackbird | Grassland,Wetland | 33
+Aix sponsa | Wood Duck | Forest,Wetland | 76
+Ammodramus bairdii | Baird's Sparrow | Grassland | 23
+Ammodramus savannarum | Grasshopper Sparrow | Grassland | 20
+Anas platyrhynchos | Mallard | Wetland | 89
+Anhinga anhinga | Anhinga | Wetland | 114
+Anthus spragueii | Sprague's Pipit | Grassland | 25
+Antigone canadensis | Sandhill Crane | Grassland,Wetland | 196
+Aquila chrysaetos | Golden Eagle | Grassland,Wetland | 201
+Archilochus colubris | Ruby-Throated Hummingbird | Forest,Grassland,Wetland | 10
+Ardea alba | Great Egret | Wetland | 130
+Ardea herodias | Great Blue Heron | Wetland | 183
+Athene cunicularia | Burrowing Owl | Grassland | 53
+Baeolophus bicolor | Tufted Titmouse | Forest | 25
+Baeolophus ridgwayi | Juniper Titmouse | Forest | 23
+Bombycilla cedrorum | Cedar Waxwing | Forest,Grassland | 25
+Botaurus lentiginosus | American Bittern | Wetland | 107
+Branta canadensis | Canada Goose | Grassland,Wetland | 132
+Bubo virginianus | Great Horned Owl | Forest | 112
+Bucephala islandica | Barrow's Goldeneye | Wetland | 71
+Buteo jamaicensis | Red-Tailed Hawk | Forest,Grassland,Wetland | 124
+Buteo lineatus | Red-Shouldered Hawk | Forest | 102
+Buteo regalis | Ferruginous Hawk | Grassland | 142
+Buteo swainsoni | Swainson's Hawk | Grassland | 130
+Butorides virescens | Green Heron | Wetland | 66
+Calcarius ornatus | Chestnut-Collared Longspur | Grassland | 25
+Callipepla californica | California Quail | Forest,Grassland | 36
+Calypte anna | Anna's Hummingbird | Forest,Grassland,Wetland | 13
+Cardinalis cardinalis | Northern Cardinal | Forest | 30
+Cathartes aura | Turkey Vulture | Forest,Grassland,Wetland | 170
+Catharus guttatus | Hermit Thrush | Forest | 30
+Chaetura pelagica | Chimney Swift | Forest,Grassland,Wetland | 36
+Charadrius vociferus | Killdeer | Grassland,Wetland | 46
+Chlidonias niger | Black Tern | Wetland | 61
+Chordeiles minor | Common Nighthawk | Forest,Grassland,Wetland | 56
+Circus hudsonius | Northern Harrier | Grassland,Wetland | 109
+Coccyzus americanus | Yellow-Billed Cuckoo | Forest | 46
+Colaptes auratus | Northern Flicker | Forest,Grassland | 51
+Colinus virginianus | Northern Bobwhite | Grassland | 33
+Columbina inca | Inca Dove | Grassland | 28
+Coragyps atratus | Black Vulture | Forest | 150
+Corvus brachyrhynchos | American Crow | Forest,Grassland,Wetland | 99
+Corvus corax | Common Raven | Forest,Grassland,Wetland | 135
+Corvus cryptoleucus | Chihuahuan Raven | Grassland | 112
+Corvus ossifragus | Fish Crow | Forest,Grassland,Wetland | 91
+Cyanocitta cristata | Blue Jay | Forest | 41
+Cyanocitta stelleri | Steller's Jay | Forest | 48
+Cygnus buccinator | Trumpeter Swan | Wetland | 203
+Dendrocygna autumnalis | Black-Bellied Whistling-Duck | Wetland | 76
+Dolichonyx oryzivorus | Bobolink | Grassland | 30
+Dryocopus pileatus | Pileated Woodpecker | Forest | 74
+Dumetella carolinensis | Gray Catbird | Forest,Grassland,Wetland | 28
+Egretta thula | Snowy Egret | Wetland | 104
+Eremophila alpestris | Horned Lark | Grassland | 30
+Euphagus cyanocephalus | Brewer's Blackbird | Grassland | 41
+Falco peregrinus | Peregrine Falcon | Grassland,Wetland | 104
+Falco sparverius | American Kestrel | Grassland | 56
+Fratercula arctica | Atlantic Puffin | Wetland | 53
+Fulica americana | American Coot | Wetland | 61
+Gallinago delicata | Wilson's Snipe | Wetland | 41
+Gavia immer | Common Loon | Wetland | 117
+Geococcyx californianus | Greater Roadrunner | Grassland | 56
+Geothlypis trichas | Common Yellowthroat | Wetland | 18
+Grus americana | Whooping Crane | Wetland | 221
+Gymnogyps californianus | California Condor | Forest,Grassland,Wetland | 277
+Haematopus palliatus | American Oystercatcher | Wetland | 81
+Haemorhous cassinii | Cassin's Finch | Forest | 30
+Haemorhous mexicanus | House Finch | Forest,Grassland,Wetland | 25
+Haliaeetus leucocephalus | Bald Eagle | Wetland | 203
+Himantopus mexicanus | Black-Necked Stilt | Wetland | 74
+Hirundo rustica | Barn Swallow | Grassland,Wetland | 38
+Icteria virens | Yellow-Breasted Chat | Forest,Grassland,Wetland | 25
+Icterus galbula | Baltimore Oriole | Forest | 30
+Ictinia mississippiensis | Mississippi Kite | Forest,Grassland | 79
+Junco hyemalis | Dark-Eyed Junco | Forest,Grassland | 23
+Lanius ludovicianus | Loggerhead Shrike | Grassland,Wetland | 30
+Larus delawarensis | Ring-Billed Gull | Wetland | 122
+Leucophaeus pipixcan | Franklin's Gull | Grassland,Wetland | 91
+Lophodytes cucullatus | Hooded Merganser | Wetland | 61
+Loxia curvirostra | Red Crossbill | Forest | 28
+Megaceryle alcyon | Belted Kingfisher | Wetland | 53
+Megascops asio | Eastern Screech-Owl | Forest | 51
+Melanerpes carolinus | Red-Bellied Woodpecker | Forest | 41
+Melanerpes erythrocephalus | Red-Headed Woodpecker | Forest,Grassland,Wetland | 43
+Melanerpes formicivorus | Acorn Woodpecker | Forest | 46
+Meleagris gallopavo | Wild Turkey | Forest,Grassland | 135
+Melospiza lincolnii | Lincoln's Sparrow | Forest,Grassland,Wetland | 20
+Melospiza melodia | Song Sparrow | Forest,Grassland,Wetland | 20
+Mergus merganser | Common Merganser | Wetland | 86
+Mimus polyglottos | Northern Mockingbird | Forest,Grassland,Wetland | 36
+Molothrus aeneus | Bronzed Cowbird | Grassland | 36
+Molothrus ater | Brown-Headed Cowbird | Grassland | 30
+Mycteria americana | Wood Stork | Wetland | 155
+Myiarchus cinerascens | Ash-Throated Flycatcher | Grassland | 30
+Myiarchus crinitus | Great Crested Flycatcher | Forest | 33
+Nucifraga columbiana | Clark's Nutcracker | Forest | 61
+Nycticorax nycticorax | Black-Crowned Night-Heron | Wetland | 112
+Oxyura jamaicensis | Ruddy Duck | Wetland | 48
+Pandion haliaetus | Osprey | Wetland | 160
+Passerculus sandwichensis | Savannah Sparrow | Grassland | 18
+Passerina amoena | Lazuli Bunting | Grassland | 23
+Passerina caerulea | Blue Grosbeak | Forest,Grassland,Wetland | 28
+Passerina ciris | Painted Bunting | Grassland | 23
+Passerina cyanea | Indigo Bunting | Forest,Grassland | 20
+Pelecanus erythrorhynchos | American White Pelican | Wetland | 274
+Pelecanus occidentalis | Brown Pelican | Wetland | 201
+Peucaea cassinii | Cassin's Sparrow | Grassland | 20
+Phalacrocorax auritus | Double-Crested Cormorant | Wetland | 132
+Pheucticus ludovicianus | Rose-Breasted Grosbeak | Forest | 33
+Pica hudsonia | Black-Billed Magpie | Grassland | 64
+Picoides borealis | Red-Cockaded Woodpecker | Forest | 36
+Picoides pubescens | Downy Woodpecker | Forest | 30
+Pipilo maculatus | Spotted Towhee | Forest,Grassland | 28
+Piranga ludoviciana | Western Tanager | Forest | 30
+Platalea ajaja | Roseate Spoonbill | Wetland | 127
+Plegadis chihi | White-Faced Ibis | Wetland | 91
+Podilymbus podiceps | Pied-Billed Grebe | Wetland | 41
+Poecile carolinensis | Carolina Chickadee | Forest | 20
+Poecile gambeli | Mountain Chickadee | Forest | 23
+Polioptila caerulea | Blue-Gray Gnatcatcher | Forest | 15
+Porphyrio martinicus | Purple Gallinule | Wetland | 56
+Progne subis | Purple Martin | Grassland,Wetland | 46
+Protonotaria citrea | Prothonotary Warbler | Forest,Wetland | 23
+Psaltriparus minimus | Bushtit | Forest,Grassland,Wetland | 15
+Quiscalus quiscula | Common Grackle | Forest,Grassland,Wetland | 43
+Rallus elegans | King Rail | Wetland | 51
+Recurvirostra americana | American Avocet | Wetland | 79
+Regulus calendula | Ruby-Crowned Kinglet | Forest | 20
+Rynchops niger | Black Skimmer | Wetland | 112
+Sayornis phoebe | Eastern Phoebe | Forest,Grassland,Wetland | 28
+Sayornis saya | Say's Phoebe | Grassland | 33
+Scolopax minor | American Woodcock | Forest,Grassland | 46
+Setophaga cerulea | Cerulean Warbler | Forest | 20
+Setophaga citrina | Hooded Warbler | Forest | 18
+Setophaga coronata | Yellow-Rumped Warbler | Forest | 23
+Sialia currucoides | Mountain Bluebird | Grassland | 36
+Sialia sialis | Eastern Bluebird | Grassland | 33
+Sitta canadensis | Red-Breasted Nuthatch | Forest | 23
+Sitta carolinensis | White-Breasted Nuthatch | Forest | 28
+Sitta pygmaea | Pygmy Nuthatch | Forest | 20
+Spatula clypeata | Northern Shoveler | Wetland | 76
+Sphyrapicus varius | Yellow-Bellied Sapsucker | Forest | 41
+Spinus pinus | Pine Siskin | Forest | 23
+Spinus tristis | American Goldfinch | Grassland | 23
+Spiza americana | Dickcissel | Grassland | 25
+Spizella passerina | Chipping Sparrow | Forest,Grassland | 23
+Sterna forsteri | Forster's Tern | Wetland | 79
+Strix occidentalis | Spotted Owl | Forest | 102
+Strix varia | Barred Owl | Forest | 107
+Sturnella neglecta | Western Meadowlark | Grassland | 38
+Tachycineta bicolor | Tree Swallow | Wetland | 38
+Tachycineta thalassina | Violet-Green Swallow | Forest,Grassland,Wetland | 36
+Thryomanes bewickii | Bewick's Wren | Forest,Grassland,Wetland | 18
+Thryothorus ludovicianus | Carolina Wren | Forest | 20
+Tringa semipalmata | Willet | Wetland | 66
+Troglodytes aedon | House Wren | Forest,Grassland | 15
+Turdus migratorius | American Robin | Forest,Grassland | 43
+Tympanuchus cupido | Greater Prairie-Chicken | Grassland | 71
+Tyrannus forficatus | Scissor-Tailed Flycatcher | Grassland | 38
+Tyrannus tyrannus | Eastern Kingbird | Forest,Grassland,Wetland | 38
+Tyto alba | Barn Owl | Forest,Grassland,Wetland | 107
+Vermivora cyanoptera | Blue-Winged Warbler | Forest,Grassland | 20
+Vireo bellii | Bell's Vireo | Forest,Grassland | 18
+Vireo olivaceus | Red-Eyed Vireo | Forest | 25
+Xanthocephalus xanthocephalus | Yellow-Headed Blackbird | Wetland | 38
+Zenaida macroura | Mourning Dove | Forest,Grassland,Wetland | 46
+Zonotrichia leucophrys | White-Crowned Sparrow | Forest,Grassland,Wetland | 25

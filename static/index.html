@@ -21,6 +21,8 @@
     --new: #ffcc33;
     --rare: #7cc7ff;
     --wing: #2f9e5a;
+    --gold: #ffcc33;
+    --forest: #3f9a55; --grass: #d6a23a; --wet: #3d8fd1;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
@@ -110,6 +112,58 @@
     .grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); grid-auto-rows: 170px; }
     .tile .name { font-size: 1.15rem; } .new .name { font-size: 1.8rem; }
   }
+  /* ---- Wingspan collection tab */
+  nav button.ws { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  nav button.ws.active { background: var(--gold); border-color: var(--gold); color: #2a1d00; }
+  nav .w { width: 30px; height: 30px; border-radius: 50%; background: var(--wing); color: #fff; font-size: 1rem;
+    font-weight: 900; display: inline-grid; place-items: center; line-height: 1; }
+  #wsbar { display: none; align-items: center; gap: 16px; padding: 0 28px 16px; flex-wrap: wrap; }
+  body.wsmode #wsbar { display: flex; }
+  body.wsmode .key.range { display: none; }
+  body:not(.wsmode) .key.wsk { display: none; }
+  .count { font-size: 1.75rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .count b { color: var(--gold); }
+  .count span { color: var(--muted); font-weight: 600; font-size: 1.2rem; margin-left: 6px; }
+  .meter { flex: 1 1 100px; height: 16px; border-radius: 8px; background: #2b372f; overflow: hidden; }
+  .meter div { height: 100%; width: 0; background: linear-gradient(90deg, #e8a91c, var(--gold)); border-radius: 8px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips button { font-size: 1rem; font-weight: 700; padding: 8px 13px; min-height: 44px; border-radius: 999px;
+    border: 2px solid #2b372f; background: var(--panel); color: var(--muted); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .chips button.on { border-color: var(--text); color: var(--text); background: #243128; }
+  .chips i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+  .grid.cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); grid-auto-rows: auto; grid-auto-flow: row; }
+  .card { position: relative; border-radius: 16px; overflow: hidden; background: #ece6d3; color: #1b221d;
+    box-shadow: 0 6px 18px rgba(0,0,0,.35); display: flex; flex-direction: column; aspect-ratio: 3 / 4; }
+  .card .band { height: 12px; margin-bottom: 8px; flex: none; }
+  .card .photo { position: relative; margin: 0 8px; flex: 1; border-radius: 10px; overflow: hidden; background: #c9c2ab; }
+  .card .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .none { position: absolute; inset: 0; display: grid; place-items: center; }
+  .card .none svg { width: 55%; fill: rgba(0,0,0,.25); }
+  .card .info { padding: 8px 10px 10px; }
+  .card .cname { font-size: 1rem; font-weight: 800; line-height: 1.12; min-height: 2.24em; display: flex; align-items: flex-end; }
+  .card .span { margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 700; color: #4d574f; }
+  .card .span svg { width: 34px; height: 12px; flex: none; }
+  .card.got { outline: 4px solid var(--gold); outline-offset: -4px; cursor: pointer; }
+  .card.got:active { transform: scale(.98); }
+  .ribbon { position: absolute; top: 22px; left: -38px; width: 150px; transform: rotate(-38deg); text-align: center;
+    background: linear-gradient(#ffd954, #f0b41c); color: #2a1d00; font-weight: 900; font-size: .8rem; letter-spacing: .08em;
+    padding: 5px 0; box-shadow: 0 3px 8px rgba(0,0,0,.4); z-index: 2; line-height: 1.2; }
+  .card .when { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 6px 6px; font-size: .74rem; font-weight: 700; color: #fff;
+    white-space: nowrap; font-variant-numeric: tabular-nums; background: linear-gradient(transparent, rgba(0,0,0,.7)); }
+  .card.miss { background: #3a423c; color: #a9b3a8; box-shadow: none; }
+  .card.miss .band { filter: saturate(.15) brightness(.6); }
+  .card.miss .photo { background: #2b322d; }
+  .card.miss .photo img { filter: grayscale(1) brightness(.55) contrast(.9); }
+  .card.miss .span { color: #7f8a80; }
+  .card.miss .span svg { opacity: .5; }
+  .card.just { animation: glow 2.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .card.just { animation: none; } }
+  @media (max-width: 820px) {
+    nav { overflow-x: auto; } nav button { flex: 1 0 auto; }
+    .grid.cards { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+    .count { font-size: 1.4rem; }
+  }
 </style>
 </head>
 <body>
@@ -123,12 +177,29 @@
     <button data-range="week">Past Week</button>
     <button data-range="month">Past Month</button>
     <button data-range="all">All Time</button>
+    <button data-range="wingspan" class="ws"><span class="w">W</span>Wingspan</button>
   </nav>
+  <div id="wsbar">
+    <div class="count" id="wscount"></div>
+    <div class="meter"><div id="wsmeter"></div></div>
+    <div class="chips" id="wsshow">
+      <button data-v="all" class="on">All</button>
+      <button data-v="got">Collected</button>
+      <button data-v="miss">Still to find</button>
+    </div>
+    <div class="chips" id="wshab">
+      <button data-v="Forest"><i style="background:var(--forest)"></i>Forest</button>
+      <button data-v="Grassland"><i style="background:var(--grass)"></i>Grassland</button>
+      <button data-v="Wetland"><i style="background:var(--wet)"></i>Wetland</button>
+    </div>
+  </div>
   <main id="main"><div class="grid" id="grid"></div></main>
   <footer>
-    <span class="key"><span class="dot" style="background:var(--new)"></span> NEW! First time ever heard</span>
-    <span class="key"><span class="dot" style="background:var(--rare)"></span> ★ Rare visitor</span>
-    <span class="key"><span class="w">W</span> In Wingspan</span>
+    <span class="key range"><span class="dot" style="background:var(--new)"></span> NEW! First time ever heard</span>
+    <span class="key range"><span class="dot" style="background:var(--rare)"></span> ★ Rare visitor</span>
+    <span class="key range"><span class="w">W</span> In Wingspan</span>
+    <span class="key wsk"><span class="dot" style="background:var(--gold)"></span> Collected: heard in our yard</span>
+    <span class="key wsk"><span class="dot" style="background:#3a423c"></span> Not heard yet</span>
     <span class="key">Tap a bird to hear it</span>
     <span class="credit">Photos: Wikipedia contributors</span>
     <span class="updated" id="updated"></span>
@@ -161,6 +232,10 @@
   const IDLE_RETURN_MS = 5 * 60 * 1000;
   const ORDER = ["today", "week", "month", "all"];
   const LABELS = { today: "today", week: "this past week", month: "this past month", all: "so far" };
+  const HAB_COLORS = { Forest: "var(--forest)", Grassland: "var(--grass)", Wetland: "var(--wet)" };
+  const SILHOUETTE = '<svg viewBox="0 0 64 64"><path d="M50 14c-4 0-7 3-8 6L30 26c-9 3-16 10-18 20l-6 6h14c10 0 19-5 23-14l3-8 9-4-5-1c0-6-2-11 0-11z"/></svg>';
+  const SPAN_ICON = '<svg viewBox="0 0 34 12"><path d="M1 6h32M1 2v8M33 2v8" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+  let wsBirds = [], wsShow = "all", wsHab = null;
 
   let range = HOME_RANGE;
   let lastTouch = Date.now();
@@ -212,8 +287,68 @@
     </div>`;
   }
 
+  // ---- Wingspan collection tab
+  function shortDate(d) {          // "2026-04-03" -> "04/03/26"
+    const [y, m, day] = String(d || "").split("-");
+    return y && m && day ? `${m}/${day}/${y.slice(2)}` : "";
+  }
+  function habitatBand(h) {
+    const c = (h || []).map(x => HAB_COLORS[x]).filter(Boolean);
+    const bg = c.length <= 1 ? (c[0] || "#7f8a80")
+      : `linear-gradient(90deg, ${c.map((x, i) => `${x} ${i / c.length * 100}%, ${x} ${(i + 1) / c.length * 100}%`).join(", ")})`;
+    return `<div class="band" style="background:${bg}"></div>`;
+  }
+  function card(b) {
+    const cls = "card " + (b.collected ? "got" : "miss") + (b.new ? " just" : "");
+    return `<div class="${cls}"${b.collected ? ` data-sci="${esc(b.sci)}"` : ""}>
+      ${b.collected ? '<div class="ribbon">COLLECTED</div>' : ""}
+      ${habitatBand(b.habitats)}
+      <div class="photo"><div class="none">${SILHOUETTE}</div><img src="${esc(b.image)}" alt="" loading="lazy" onerror="this.remove()">
+        ${b.collected ? `<div class="when">First heard ${esc(shortDate(b.first_seen))}</div>` : ""}</div>
+      <div class="info"><div class="cname">${esc(b.name)}</div>
+        <div class="span">${SPAN_ICON}${b.wingspan_cm ? esc(b.wingspan_cm) + " cm" : ""}</div></div>
+    </div>`;
+  }
+  function renderWingspan() {
+    const total = wsBirds.length, got = wsBirds.filter(b => b.collected).length;
+    $("wscount").innerHTML = `<b>${got}</b> / ${total} collected<span>${total ? Math.round(got / total * 100) : 0}%</span>`;
+    $("wsmeter").style.width = (total ? got / total * 100 : 0) + "%";
+    const list = wsBirds
+      .filter(b => wsShow === "all" || (wsShow === "got") === b.collected)
+      .filter(b => !wsHab || (b.habitats || []).includes(wsHab));
+    $("grid").innerHTML = list.length ? list.map(card).join("")
+      : '<div class="empty"><div class="big">🌿</div>No birds match these filters.</div>';
+  }
+  async function loadWingspan(force) {
+    const r = await fetch("/api/wingspan", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    wsBirds = data.birds;
+    // Collected birds can be tapped to hear them, like on the other tabs.
+    lastSpecies = wsBirds.filter(b => b.collected);
+    $("summary").textContent = "Our Wingspan collection";
+    const key = JSON.stringify(data.birds) + "wingspan";
+    if (force || key !== lastData) {
+      lastData = key;
+      renderWingspan();
+      if (force) $("main").scrollTop = 0;
+    }
+  }
+  function chipClick(box, fn) {
+    $(box).addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      lastTouch = Date.now();
+      fn(b.dataset.v);
+      renderWingspan();
+    });
+  }
+  chipClick("wsshow", v => { wsShow = v; $("wsshow").querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.v === v)); });
+  chipClick("wshab", v => { wsHab = wsHab === v ? null : v; $("wshab").querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.v === wsHab)); });
+
   async function load(force) {
     try {
+      if (range === "wingspan") { await loadWingspan(force); markUpdated(); return; }
       const r = await fetch("/api/species?range=" + range, { cache: "no-store" });
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
@@ -233,16 +368,22 @@
           el.querySelector(".meta").innerHTML = tile(data.species[i]).match(/class="meta">(.*?)<\/div>/s)[1];
         });
       }
-      $("updated").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-      $("updated").classList.remove("offline");
+      markUpdated();
     } catch (e) {
       $("updated").textContent = "Can't reach the bird station, retrying…";
       $("updated").classList.add("offline");
     }
   }
 
+  function markUpdated() {
+    $("updated").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    $("updated").classList.remove("offline");
+  }
+
   function setRange(r, fromUser) {
     range = r;
+    document.body.classList.toggle("wsmode", r === "wingspan");
+    $("grid").classList.toggle("cards", r === "wingspan");
     document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.range === r));
     if (fromUser) lastTouch = Date.now();
     load(true);
@@ -331,7 +472,7 @@
   $("pclose").addEventListener("click", (e) => { e.stopPropagation(); closePlayer(); });
   $("player").addEventListener("click", (e) => { if (e.target === $("player")) closePlayer(); });
   $("grid").addEventListener("click", (e) => {
-    const t = e.target.closest(".tile");
+    const t = e.target.closest(".tile, .card.got");
     if (t) openPlayer(t.dataset.sci);
   });
 

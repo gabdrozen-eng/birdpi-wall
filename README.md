@@ -5,6 +5,7 @@ A friendly, full-screen bird dashboard for an always-on iPad, running next to Bi
 - Reads BirdNET-Pi's `birds.db` read-only. It never changes BirdNET-Pi, its web page or Caddy.
 - Runs on its own port: `http://<your-pi>.local:8090`
 - Tabs: Today, Past Week, Past Month, All Time. One photo tile per species.
+- **Wingspan** tab: all 170 birds from the Wingspan base game as cards, with habitat colours and wingspan in cm. Birds BirdNET-Pi has heard get a gold **COLLECTED** ribbon and the date first heard (mm/dd/yy); the rest are greyed out. Filter by collected / still to find and by habitat.
 - **NEW!** (big gold tile): a species whose first detection ever was in the last 7 days.
 - **★ Rare** (blue outline): a species heard on 3 or fewer days in total.
 - Photos come from Wikipedia (or Flickr if BirdNET-Pi is set to Flickr and has a key), downloaded once and kept in `~/birdpi-wall/cache`.
