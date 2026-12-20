@@ -44,6 +44,7 @@ Environment=BIRDPI_DB=$DB
 Environment=BIRDPI_PORT=$PORT
 Environment=BIRDPI_NEW_DAYS=7
 Environment=BIRDPI_RARE_MAX_DAYS=3
+Environment=BIRDPI_QUIET_MINUTES=15
 ExecStart=/usr/bin/env python3 $DEST/server.py
 Restart=always
 RestartSec=5
