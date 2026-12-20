@@ -55,20 +55,29 @@ def _norm(name):
 
 
 def load_wingspan():
-    """Scientific and common names of the 170 birds in the Wingspan base game."""
-    names = set()
+    """The 170 birds in the Wingspan base game: names, habitats and wingspan in cm."""
+    cards = []
     try:
         for line in (HERE / "wingspan_core.txt").read_text().splitlines():
-            if line.strip() and not line.startswith("#"):
-                for part in line.split("|"):
-                    names.add(_norm(part))
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = [p.strip() for p in line.split("|")] + ["", ""]
+            sci, com, hab, cm = parts[:4]
+            cards.append({
+                "sci": sci,
+                "name": com,
+                "habitats": [h for h in hab.split(",") if h],
+                "wingspan_cm": int(cm) if cm.isdigit() else None,
+            })
     except OSError:
         pass
-    names.discard("")
-    return names
+    return cards
 
 
-WINGSPAN = load_wingspan()
+WINGSPAN_CARDS = load_wingspan()
+# Match on either name, since bird names are sometimes reclassified.
+WINGSPAN_NAMES = {_norm(c["sci"]): c["name"] for c in WINGSPAN_CARDS}
+WINGSPAN = {_norm(n) for c in WINGSPAN_CARDS for n in (c["sci"], c["name"])} - {""}
 
 
 # ---------------------------------------------------------------- helpers
@@ -156,7 +165,6 @@ def species_summary(range_key):
             "new": is_new,
             # A brand-new bird is shown as NEW rather than also as rare.
             "rare": (not is_new) and days_heard <= RARE_MAX_DAYS,
-            # Match on either name, since bird names are sometimes reclassified.
             "wingspan": _norm(r["Sci_Name"]) in WINGSPAN or _norm(r["Com_Name"]) in WINGSPAN,
             "image": "/img/" + urllib.parse.quote(r["Sci_Name"]),
         })
@@ -171,6 +179,51 @@ def species_summary(range_key):
         "new_days": NEW_DAYS,
         "rare_max_days": RARE_MAX_DAYS,
         "species": out,
+    }
+
+
+def wingspan_collection():
+    """Every Wingspan base-game bird, marking the ones BirdNET-Pi has heard (and when first)."""
+    con = db_connect()
+    try:
+        heard = con.execute(
+            "SELECT Sci_Name, MAX(Com_Name) AS Com_Name, MIN(Date) AS first_date "
+            "FROM detections WHERE Confidence >= ? GROUP BY Sci_Name",
+            (MIN_CONFIDENCE,),
+        ).fetchall()
+    finally:
+        con.close()
+    found = {}
+    for r in heard:
+        for n in (r["Sci_Name"], r["Com_Name"]):
+            key = _norm(n)
+            # Keep the earliest date if a bird shows up under two names.
+            if key and (key not in found or r["first_date"] < found[key]["first_date"]):
+                found[key] = {"sci": r["Sci_Name"], "first_date": r["first_date"]}
+
+    new_cutoff = (date.today() - timedelta(days=NEW_DAYS - 1)).isoformat()
+    out = []
+    for c in WINGSPAN_CARDS:
+        hits = [found[k] for k in (_norm(c["sci"]), _norm(c["name"])) if k in found]
+        hit = min(hits, key=lambda h: h["first_date"]) if hits else None
+        # A heard bird uses BirdNET-Pi's own name, so its photo and recordings match the other tabs.
+        sci = hit["sci"] if hit else c["sci"]
+        out.append({
+            "sci": sci,
+            "name": c["name"],
+            "habitats": c["habitats"],
+            "wingspan_cm": c["wingspan_cm"],
+            "collected": bool(hit),
+            "first_seen": hit["first_date"] if hit else None,
+            "new": bool(hit and hit["first_date"] >= new_cutoff),
+            "image": "/img/" + urllib.parse.quote(sci),
+        })
+    out.sort(key=lambda b: b["name"].lower())
+    return {
+        "generated": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "total": len(out),
+        "collected": sum(b["collected"] for b in out),
+        "birds": out,
     }
 
 
@@ -265,7 +318,7 @@ def get_image(sci):
                     return None
             except ValueError:
                 pass
-        com = common_name_for(sci)
+        com = common_name_for(sci) or WINGSPAN_NAMES.get(_norm(sci))
         conf = read_birdnet_conf()
         provider = conf.get("IMAGE_PROVIDER", "").upper()
         fetchers = [lambda: fetch_wikipedia(sci, com), lambda: fetch_flickr(sci, com, conf.get("FLICKR_API_KEY"))]
@@ -351,7 +404,12 @@ def prefetch_images():
                 names = [r[0] for r in con.execute("SELECT DISTINCT Sci_Name FROM detections")]
             finally:
                 con.close()
+            # Then the Wingspan birds not heard yet, so the Wingspan tab has photos too.
+            have = {_norm(n) for n in names}
+            names += [c["sci"] for c in WINGSPAN_CARDS if _norm(c["sci"]) not in have]
             for sci in names:
+                if (IMG_DIR / (slug(sci) + ".jpg")).exists():
+                    continue
                 get_image(sci)
                 time.sleep(1)  # be polite to Wikipedia / Flickr
         except Exception as e:  # keep the thread alive no matter what
@@ -438,6 +496,8 @@ class Handler(SimpleHTTPRequestHandler):
                 if rng not in RANGES:
                     rng = "today"
                 return self.send_json(species_summary(rng))
+            if path == "/api/wingspan":
+                return self.send_json(wingspan_collection())
             if path == "/api/clip":
                 return self.send_json(best_clip(qs.get("sci", [""])[0]))
             if path == "/api/clip-audio":
